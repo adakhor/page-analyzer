@@ -4,7 +4,7 @@
 [![Lint](https://github.com/adakhor/page-analyzer/actions/workflows/my_workflow.yml/badge.svg)](https://github.com/adakhor/page-analyzer/actions/workflows/my_workflow.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=kamusia_python-project-83&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=kamusia_python-project-83)
 
-Веб-сервис для проверки страниц. Он сохраняет HTTP-статус, заголовок страницы, первый `<h1>` и метаописание, чтобы можно было сравнить результаты повторных проверок.
+**Page Analyzer** — веб-сервис для проверки доступности сайта и его основных SEO-данных. Он проверяет главную страницу и сохраняет HTTP-статус, тег `<title>`, первый заголовок `<h1>` и метаописание. История проверок помогает отслеживать изменения при SEO-оптимизации сайта.
 
 ## Стек
 
