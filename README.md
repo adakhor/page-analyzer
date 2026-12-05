@@ -1,22 +1,32 @@
-## Page analyzer
-### Hexlet tests and linter status:
-[![Actions Status](https://github.com/kamusia/python-project-83/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/kamusia/python-project-83/actions)
-[![lint_check](https://github.com/kamusia/python-project-83/actions/workflows/my_workflow.yml/badge.svg)](https://github.com/kamusia/python-project-83/actions/workflows/my_workflow.yml)
+# Page Analyzer
+
+[![Hexlet check](https://github.com/adakhor/page-analyzer/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/adakhor/page-analyzer/actions/workflows/hexlet-check.yml)
+[![Lint](https://github.com/adakhor/page-analyzer/actions/workflows/my_workflow.yml/badge.svg)](https://github.com/adakhor/page-analyzer/actions/workflows/my_workflow.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=kamusia_python-project-83&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=kamusia_python-project-83)
 
-[My page analyzer](https://python-project-83-sqza.onrender.com)
+Веб-сервис для проверки страниц. Он сохраняет HTTP-статус, заголовок страницы, первый `<h1>` и метаописание, чтобы можно было сравнить результаты повторных проверок.
 
+## Стек
 
-### Description
-**Page Analyzer** is an online tool that allows you to check websites for availability and analyze their SEO elements. This service performs the following:
+Python, Flask, PostgreSQL и Beautiful Soup.
 
-- **URL Validation** - Ensures submitted links are correct and accessible
-- **HTTP Status Checks** - Verifies website availability (200, 404, 500 etc.)
-- **SEO Analysis** - Extracts and evaluates critical on-page elements:
-  - Page titles (`<title>`)
-  - Headings (`<h1>`)
-  - Meta descriptions
+## Локальный запуск
 
-Built with *Python/Flask* and *PostgreSQL*, this project demonstrates web development fundamentals including database integration and HTML parsing.
+Нужны Python 3.12+, `uv` и PostgreSQL. Создай пустую базу и добавь в `.env` строку подключения `DATABASE_URL` и свой локальный `SECRET_KEY`.
 
-Developed as part of the [Python Developer](https://hexlet.io/programs/python) course at [Hexlet](https://hexlet.io).
+```dotenv
+DATABASE_URL=postgresql://user:password@localhost:5432/page_analyzer
+SECRET_KEY=replace-with-your-local-key
+```
+
+Примени схему к пустой базе. Файл `database.sql` пересоздаёт таблицы.
+
+```bash
+uv sync
+psql "postgresql://user:password@localhost:5432/page_analyzer" -f database.sql
+uv run flask --debug --app page_analyzer:app run
+```
+
+Открой [локальную страницу](http://127.0.0.1:5000/), добавь URL и запусти проверку.
+
+[Демо на Render](https://python-project-83-sqza.onrender.com) · [Проект курса Python-разработчика на Хекслете](https://hexlet.io/programs/python)
